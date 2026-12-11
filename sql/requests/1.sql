@@ -1,6 +1,14 @@
-select r.id, r.name, avg(o.prep_minutes) as mean
-from restaurants r
-join orders o on r.id = o.restaurant_id
-group by r.id, r.name
-having avg(o.prep_minutes) > 40
-order by mean
+SELECT
+    r.id,
+    r.name,
+    avg(o.prep_minutes) AS mean
+FROM
+    restaurants r
+    JOIN orders o ON r.id = o.restaurant_id
+GROUP BY
+    r.id,
+    r.name
+HAVING
+    avg(o.prep_minutes) > 40
+ORDER BY
+    mean

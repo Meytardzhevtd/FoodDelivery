@@ -1,22 +1,35 @@
-create view restaurant_top_dishes as
-
-with T as(
-	select r.id, r.name as rest_name, d.name as dish_name, sum(quantity) as total_cnt_dishes
-	from dishes d 
-	join restaurants r on d.restaurant_id = r.id
-	join orders o on o.restaurant_id = r.id
-	join order_items oi on (oi.dish_id = d.id and oi.order_id = o.id)
-	where o.ordered_at >= (NOW() - interval '30 days')
-	group by r.id, r.name, d.name
+CREATE VIEW restaurant_top_dishes AS
+with T AS (
+    SELECT
+        r.id,
+        r.name AS rest_name,
+        d.name AS dish_name,
+        sum(quantity) AS total_cnt_dishes
+    FROM
+        dishes d
+        JOIN restaurants r ON d.restaurant_id = r.id
+        JOIN orders o ON o.restaurant_id = r.id
+        JOIN order_items oi ON (oi.dish_id = d.id
+                AND oi.order_id = o.id)
+    WHERE
+        o.ordered_at >= (NOW() - interval '30 days')
+    GROUP BY
+        r.id,
+        r.name,
+        d.name
 ),
-
-T2 as(
-	select *, 
-	row_number() over(partition by id order by total_cnt_dishes desc)
-	from T
+T2 AS (
+    SELECT
+        *,
+        row_number() OVER (PARTITION BY id ORDER BY total_cnt_dishes DESC)
+    FROM T
 )
-
-select id, rest_name, dish_name, total_cnt_dishes from T2
-where row_number <= 3
-
-	
+SELECT
+    id,
+    rest_name,
+    dish_name,
+    total_cnt_dishes
+FROM
+    T2
+WHERE
+    row_number <= 3

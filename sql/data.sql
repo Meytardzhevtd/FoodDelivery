@@ -1,5 +1,5 @@
-INSERT INTO restaurants (name, address, cuisine, rating, prep_minutes, opens_at, closes_at, latitude, longitude, delivery_radius_km) VALUES
-    ('Пицца Сити', 'ул. Тверская, 12', 'итальянская', 4.8, 45, '09:00', '23:00', 55.765000, 37.604000, 10),
+INSERT INTO restaurants (name, address, cuisine, rating, prep_minutes, opens_at, closes_at, latitude, longitude, delivery_radius_km)
+    VALUES ('Пицца Сити', 'ул. Тверская, 12', 'итальянская', 4.8, 45, '09:00', '23:00', 55.765000, 37.604000, 10),
     ('Суши Бокс', 'ул. Арбат, 8', 'японская', 4.7, 28, '09:00', '23:00', 55.751000, 37.592000, 11),
     ('Русская Кухня', 'ул. Пятницкая, 21', 'русская', 4.6, 52, '09:00', '23:00', 55.739000, 37.630000, 12),
     ('Италика', 'ул. Садовая, 17', 'итальянская', 4.9, 40, '09:00', '23:00', 55.760000, 37.625000, 13),
@@ -18,8 +18,8 @@ INSERT INTO restaurants (name, address, cuisine, rating, prep_minutes, opens_at,
     ('Нори', 'ул. Краснопрудная, 23', 'японская', 4.4, 27, '09:00', '23:00', 55.783000, 37.665000, 14),
     ('Щи да Каша', 'ул. Большая Полянка, 25', 'русская', 4.9, 51, '09:00', '23:00', 55.733000, 37.616000, 9);
 
-INSERT INTO districts (name, traffic_factor) VALUES
-    ('Центральный', 1.4),
+INSERT INTO districts (name, traffic_factor)
+    VALUES ('Центральный', 1.4),
     ('Тверской', 1.6),
     ('Арбат', 1.7),
     ('Замоскворечье', 1.3),
@@ -32,8 +32,8 @@ INSERT INTO districts (name, traffic_factor) VALUES
     ('Якиманка', 1.1),
     ('Даниловский', 2.1);
 
-INSERT INTO dishes (restaurant_id, name, category, price, weight_grams, ingredients, available) VALUES
-    (1, 'Маргарита', 'основное', 520, 450, 'тесто, сыр, томаты', TRUE),
+INSERT INTO dishes (restaurant_id, name, category, price, weight_grams, ingredients, available)
+    VALUES (1, 'Маргарита', 'основное', 520, 450, 'тесто, сыр, томаты', TRUE),
     (1, 'Пепперони', 'основное', 610, 470, 'тесто, пепперони, сыр', TRUE),
     (1, 'Карбонара', 'основное', 560, 320, 'паста, бекон, яйцо, сыр', TRUE),
     (1, 'Брускетта', 'закуска', 290, 180, 'хлеб, томаты, масло', TRUE),
@@ -154,8 +154,8 @@ INSERT INTO dishes (restaurant_id, name, category, price, weight_grams, ingredie
     (15, 'Кола', 'напиток', 150, 330, 'вода, сахар', TRUE),
     (15, 'Вода', 'напиток', 100, 500, 'вода', TRUE);
 
-INSERT INTO dishes (restaurant_id, name, category, price, weight_grams, ingredients, available) VALUES
-    (16, 'Маргарита', 'основное', 520, 450, 'тесто, сыр, томаты', TRUE),
+INSERT INTO dishes (restaurant_id, name, category, price, weight_grams, ingredients, available)
+    VALUES (16, 'Маргарита', 'основное', 520, 450, 'тесто, сыр, томаты', TRUE),
     (16, 'Пепперони', 'основное', 610, 470, 'тесто, пепперони, сыр', TRUE),
     (16, 'Карбонара', 'основное', 560, 320, 'паста, бекон, яйцо, сыр', TRUE),
     (16, 'Брускетта', 'закуска', 290, 180, 'хлеб, томаты, масло', TRUE),
@@ -180,8 +180,8 @@ INSERT INTO dishes (restaurant_id, name, category, price, weight_grams, ingredie
     (18, 'Кола', 'напиток', 150, 330, 'вода, сахар', TRUE),
     (18, 'Вода', 'напиток', 100, 500, 'вода', TRUE);
 
-INSERT INTO couriers (full_name, transport, rating, max_distance_km, latitude, longitude, available) VALUES
-    ('Алексей Иванов', 'велосипед', 4.9, 4, 55.742000, 37.581000, TRUE),
+INSERT INTO couriers (full_name, transport, rating, max_distance_km, latitude, longitude, available)
+    VALUES ('Алексей Иванов', 'велосипед', 4.9, 4, 55.742000, 37.581000, TRUE),
     ('Мария Иванов', 'автомобиль', 4.9, 9, 55.749000, 37.592000, TRUE),
     ('Иван Иванов', 'пешком', 4.9, 14, 55.756000, 37.603000, TRUE),
     ('Анна Иванов', 'велосипед', 4.9, 4, 55.763000, 37.614000, TRUE),
@@ -290,8 +290,8 @@ INSERT INTO couriers (full_name, transport, rating, max_distance_km, latitude, l
     ('Артём Новиков', 'автомобиль', 4.9, 9, 55.784000, 37.647000, TRUE),
     ('Дарья Новиков', 'пешком', 4.4, 14, 55.741000, 37.658000, TRUE);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (11, 7, 'ул. Доставки, д. 2, кв. 2', 55.749800, 37.625000, CURRENT_TIMESTAMP - INTERVAL '217 minutes', 'доставлен', 38),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (11, 7, 'ул. Доставки, д. 2, кв. 2', 55.749800, 37.625000, CURRENT_TIMESTAMP - INTERVAL '217 minutes', 'доставлен', 38),
     (18, 12, 'ул. Доставки, д. 3, кв. 3', 55.727600, 37.607200, CURRENT_TIMESTAMP - INTERVAL '254 minutes', 'доставлен', 48),
     (7, 5, 'ул. Доставки, д. 4, кв. 4', 55.757400, 37.631400, CURRENT_TIMESTAMP - INTERVAL '291 minutes', 'доставлен', 23),
     (14, 10, 'ул. Доставки, д. 5, кв. 5', 55.761200, 37.661600, CURRENT_TIMESTAMP - INTERVAL '328 minutes', 'доставлен', 34),
@@ -412,8 +412,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (9, 9, 'ул. Доставки, д. 120, кв. 120', 55.747200, 37.615200, CURRENT_TIMESTAMP - INTERVAL '4583 minutes', 'доставлен', 34),
     (16, 2, 'ул. Доставки, д. 121, кв. 121', 55.753000, 37.581400, CURRENT_TIMESTAMP - INTERVAL '4620 minutes', 'доставлен', 43);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (5, 7, 'ул. Доставки, д. 122, кв. 122', 55.764000, 37.673600, CURRENT_TIMESTAMP - INTERVAL '4657 minutes', 'доставлен', 28),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (5, 7, 'ул. Доставки, д. 122, кв. 122', 55.764000, 37.673600, CURRENT_TIMESTAMP - INTERVAL '4657 minutes', 'доставлен', 28),
     (12, 12, 'ул. Доставки, д. 123, кв. 123', 55.762800, 37.629800, CURRENT_TIMESTAMP - INTERVAL '4694 minutes', 'доставлен', 25),
     (1, 5, 'ул. Доставки, д. 124, кв. 124', 55.759600, 37.604000, CURRENT_TIMESTAMP - INTERVAL '4731 minutes', 'доставлен', 42),
     (8, 10, 'ул. Доставки, д. 125, кв. 125', 55.754400, 37.655200, CURRENT_TIMESTAMP - INTERVAL '4768 minutes', 'доставлен', 48),
@@ -534,8 +534,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (3, 9, 'ул. Доставки, д. 100, кв. 40', 55.744400, 37.627800, CURRENT_TIMESTAMP - INTERVAL '9023 minutes', 'доставлен', 55),
     (10, 2, 'ул. Доставки, д. 101, кв. 41', 55.761200, 37.581000, CURRENT_TIMESTAMP - INTERVAL '9060 minutes', 'доставлен', 58);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (17, 7, 'ул. Доставки, д. 102, кв. 42', 55.792000, 37.667200, CURRENT_TIMESTAMP - INTERVAL '9097 minutes', 'доставлен', 32),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (17, 7, 'ул. Доставки, д. 102, кв. 42', 55.792000, 37.667200, CURRENT_TIMESTAMP - INTERVAL '9097 minutes', 'доставлен', 32),
     (6, 12, 'ул. Доставки, д. 103, кв. 43', 55.770000, 37.595400, CURRENT_TIMESTAMP - INTERVAL '9134 minutes', 'доставлен', 43),
     (13, 5, 'ул. Доставки, д. 104, кв. 44', 55.722800, 37.637600, CURRENT_TIMESTAMP - INTERVAL '9171 minutes', 'доставлен', 42),
     (2, 10, 'ул. Доставки, д. 105, кв. 45', 55.745600, 37.600800, CURRENT_TIMESTAMP - INTERVAL '9208 minutes', 'доставлен', 25),
@@ -656,8 +656,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (15, 9, 'ул. Доставки, д. 80, кв. 160', 55.782600, 37.611400, CURRENT_TIMESTAMP - INTERVAL '13463 minutes', 'доставлен', 58),
     (4, 2, 'ул. Доставки, д. 81, кв. 161', 55.765400, 37.631600, CURRENT_TIMESTAMP - INTERVAL '13500 minutes', 'доставлен', 43);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (11, 7, 'ул. Доставки, д. 82, кв. 162', 55.764200, 37.644800, CURRENT_TIMESTAMP - INTERVAL '13537 minutes', 'доставлен', 46),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (11, 7, 'ул. Доставки, д. 82, кв. 162', 55.764200, 37.644800, CURRENT_TIMESTAMP - INTERVAL '13537 minutes', 'доставлен', 46),
     (18, 12, 'ул. Доставки, д. 83, кв. 163', 55.742000, 37.627000, CURRENT_TIMESTAMP - INTERVAL '13574 minutes', 'доставлен', 56),
     (7, 5, 'ул. Доставки, д. 84, кв. 164', 55.752000, 37.651200, CURRENT_TIMESTAMP - INTERVAL '13611 minutes', 'доставлен', 20),
     (14, 10, 'ул. Доставки, д. 85, кв. 165', 55.755800, 37.652800, CURRENT_TIMESTAMP - INTERVAL '13648 minutes', 'доставлен', 31),
@@ -778,8 +778,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (9, 9, 'ул. Доставки, д. 60, кв. 80', 55.741800, 37.635000, CURRENT_TIMESTAMP - INTERVAL '17903 minutes', 'доставлен', 31),
     (16, 2, 'ул. Доставки, д. 61, кв. 81', 55.747600, 37.601200, CURRENT_TIMESTAMP - INTERVAL '17940 minutes', 'доставлен', 40);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (5, 7, 'ул. Доставки, д. 62, кв. 82', 55.778400, 37.664800, CURRENT_TIMESTAMP - INTERVAL '17977 minutes', 'доставлен', 36),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (5, 7, 'ул. Доставки, д. 62, кв. 82', 55.778400, 37.664800, CURRENT_TIMESTAMP - INTERVAL '17977 minutes', 'доставлен', 36),
     (12, 12, 'ул. Доставки, д. 63, кв. 83', 55.777200, 37.621000, CURRENT_TIMESTAMP - INTERVAL '18014 minutes', 'доставлен', 33),
     (1, 5, 'ул. Доставки, д. 64, кв. 84', 55.774000, 37.595200, CURRENT_TIMESTAMP - INTERVAL '18051 minutes', 'доставлен', 50),
     (8, 10, 'ул. Доставки, д. 65, кв. 85', 55.749000, 37.646400, CURRENT_TIMESTAMP - INTERVAL '18088 minutes', 'доставлен', 45),
@@ -900,8 +900,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (3, 9, 'ул. Доставки, д. 40, кв. 200', 55.739000, 37.619000, CURRENT_TIMESTAMP - INTERVAL '22343 minutes', 'доставлен', 52),
     (10, 2, 'ул. Доставки, д. 41, кв. 1', 55.755800, 37.572200, CURRENT_TIMESTAMP - INTERVAL '22380 minutes', 'доставлен', 55);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (17, 7, 'ул. Доставки, д. 42, кв. 2', 55.786600, 37.658400, CURRENT_TIMESTAMP - INTERVAL '22417 minutes', 'доставлен', 29),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (17, 7, 'ул. Доставки, д. 42, кв. 2', 55.786600, 37.658400, CURRENT_TIMESTAMP - INTERVAL '22417 minutes', 'доставлен', 29),
     (6, 12, 'ул. Доставки, д. 43, кв. 3', 55.784400, 37.586600, CURRENT_TIMESTAMP - INTERVAL '22454 minutes', 'доставлен', 51),
     (13, 5, 'ул. Доставки, д. 44, кв. 4', 55.737200, 37.628800, CURRENT_TIMESTAMP - INTERVAL '22491 minutes', 'доставлен', 50),
     (2, 10, 'ул. Доставки, д. 45, кв. 5', 55.760000, 37.592000, CURRENT_TIMESTAMP - INTERVAL '22528 minutes', 'доставлен', 33),
@@ -1022,8 +1022,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (15, 9, 'ул. Доставки, д. 20, кв. 120', 55.777200, 37.602600, CURRENT_TIMESTAMP - INTERVAL '26783 minutes', 'доставлен', 55),
     (4, 2, 'ул. Доставки, д. 21, кв. 121', 55.760000, 37.622800, CURRENT_TIMESTAMP - INTERVAL '26820 minutes', 'доставлен', 40);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (11, 7, 'ул. Доставки, д. 22, кв. 122', 55.758800, 37.636000, CURRENT_TIMESTAMP - INTERVAL '26857 minutes', 'доставлен', 43),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (11, 7, 'ул. Доставки, д. 22, кв. 122', 55.758800, 37.636000, CURRENT_TIMESTAMP - INTERVAL '26857 minutes', 'доставлен', 43),
     (18, 12, 'ул. Доставки, д. 23, кв. 123', 55.736600, 37.618200, CURRENT_TIMESTAMP - INTERVAL '26894 minutes', 'доставлен', 53),
     (7, 5, 'ул. Доставки, д. 24, кв. 124', 55.766400, 37.642400, CURRENT_TIMESTAMP - INTERVAL '26931 minutes', 'доставлен', 28),
     (14, 10, 'ул. Доставки, д. 25, кв. 125', 55.770200, 37.672600, CURRENT_TIMESTAMP - INTERVAL '26968 minutes', 'доставлен', 39),
@@ -1144,8 +1144,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (9, 9, 'ул. Доставки, д. 140, кв. 40', 55.736400, 37.626200, CURRENT_TIMESTAMP - INTERVAL '31223 minutes', 'доставлен', 28),
     (16, 2, 'ул. Доставки, д. 1, кв. 41', 55.742200, 37.592400, CURRENT_TIMESTAMP - INTERVAL '31260 minutes', 'доставлен', 37);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (5, 7, 'ул. Доставки, д. 2, кв. 42', 55.773000, 37.684600, CURRENT_TIMESTAMP - INTERVAL '31297 minutes', 'доставлен', 33),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (5, 7, 'ул. Доставки, д. 2, кв. 42', 55.773000, 37.684600, CURRENT_TIMESTAMP - INTERVAL '31297 minutes', 'доставлен', 33),
     (12, 12, 'ул. Доставки, д. 3, кв. 43', 55.771800, 37.640800, CURRENT_TIMESTAMP - INTERVAL '31334 minutes', 'доставлен', 30),
     (1, 5, 'ул. Доставки, д. 4, кв. 44', 55.768600, 37.615000, CURRENT_TIMESTAMP - INTERVAL '31371 minutes', 'доставлен', 47),
     (8, 10, 'ул. Доставки, д. 5, кв. 45', 55.763400, 37.666200, CURRENT_TIMESTAMP - INTERVAL '31408 minutes', 'доставлен', 53),
@@ -1266,8 +1266,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (3, 9, 'ул. Доставки, д. 120, кв. 160', 55.733600, 37.638800, CURRENT_TIMESTAMP - INTERVAL '86200 minutes', 'доставлен', 49),
     (10, 2, 'ул. Доставки, д. 121, кв. 161', 55.750400, 37.592000, CURRENT_TIMESTAMP - INTERVAL '86600 minutes', 'доставлен', 52);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (17, 7, 'ул. Доставки, д. 122, кв. 162', 55.781200, 37.678200, CURRENT_TIMESTAMP - INTERVAL '87000 minutes', 'доставлен', 26),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (17, 7, 'ул. Доставки, д. 122, кв. 162', 55.781200, 37.678200, CURRENT_TIMESTAMP - INTERVAL '87000 minutes', 'доставлен', 26),
     (6, 12, 'ул. Доставки, д. 123, кв. 163', 55.779000, 37.577800, CURRENT_TIMESTAMP - INTERVAL '87400 minutes', 'доставлен', 48),
     (13, 5, 'ул. Доставки, д. 124, кв. 164', 55.731800, 37.620000, CURRENT_TIMESTAMP - INTERVAL '87800 minutes', 'доставлен', 47),
     (2, 10, 'ул. Доставки, д. 125, кв. 165', 55.754600, 37.583200, CURRENT_TIMESTAMP - INTERVAL '88200 minutes', 'доставлен', 30),
@@ -1388,8 +1388,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (15, 9, 'ул. Доставки, д. 100, кв. 80', 55.771800, 37.593800, CURRENT_TIMESTAMP - INTERVAL '286 minutes', 'в пути', 52),
     (4, 2, 'ул. Доставки, д. 101, кв. 81', 55.754600, 37.614000, CURRENT_TIMESTAMP - INTERVAL '293 minutes', 'в пути', 37);
 
-INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes) VALUES
-    (11, 7, 'ул. Доставки, д. 102, кв. 82', 55.753400, 37.627200, CURRENT_TIMESTAMP - INTERVAL '300 minutes', 'в пути', 40),
+INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, longitude, ordered_at, status, prep_minutes)
+    VALUES (11, 7, 'ул. Доставки, д. 102, кв. 82', 55.753400, 37.627200, CURRENT_TIMESTAMP - INTERVAL '300 minutes', 'в пути', 40),
     (18, 12, 'ул. Доставки, д. 103, кв. 83', 55.731200, 37.609400, CURRENT_TIMESTAMP - INTERVAL '307 minutes', 'в пути', 50),
     (7, 5, 'ул. Доставки, д. 104, кв. 84', 55.761000, 37.633600, CURRENT_TIMESTAMP - INTERVAL '314 minutes', 'в пути', 25),
     (14, 10, 'ул. Доставки, д. 105, кв. 85', 55.764800, 37.663800, CURRENT_TIMESTAMP - INTERVAL '321 minutes', 'в пути', 36),
@@ -1510,8 +1510,8 @@ INSERT INTO orders (restaurant_id, district_id, delivery_address, latitude, long
     (9, 9, 'ул. Доставки, д. 80, кв. 200', 55.731000, 37.617400, CURRENT_TIMESTAMP - INTERVAL '14 minutes', 'принят', 25),
     (16, 2, 'ул. Доставки, д. 81, кв. 1', 55.736800, 37.583600, CURRENT_TIMESTAMP - INTERVAL '3 minutes', 'принят', 34);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (1, 82, 2),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (1, 82, 2),
     (1, 87, 1),
     (2, 139, 1),
     (2, 143, 1),
@@ -1632,8 +1632,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (55, 82, 2),
     (55, 87, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (55, 86, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (55, 86, 1),
     (56, 139, 1),
     (56, 143, 1),
     (57, 49, 2),
@@ -1754,8 +1754,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (109, 87, 1),
     (110, 139, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (110, 143, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (110, 143, 1),
     (110, 142, 1),
     (111, 49, 2),
     (111, 55, 1),
@@ -1876,8 +1876,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (164, 139, 1),
     (164, 143, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (165, 49, 2),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (165, 49, 2),
     (165, 55, 1),
     (165, 54, 1),
     (166, 106, 1),
@@ -1998,8 +1998,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (218, 143, 1),
     (219, 49, 2);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (219, 55, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (219, 55, 1),
     (220, 106, 1),
     (220, 111, 1),
     (220, 110, 1),
@@ -2120,8 +2120,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (273, 49, 2),
     (273, 55, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (274, 106, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (274, 106, 1),
     (274, 111, 1),
     (275, 19, 2),
     (275, 23, 1),
@@ -2242,8 +2242,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (327, 55, 1),
     (328, 106, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (328, 111, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (328, 111, 1),
     (329, 19, 2),
     (329, 23, 1),
     (330, 73, 1),
@@ -2364,8 +2364,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (382, 106, 1),
     (382, 111, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (383, 19, 2),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (383, 19, 2),
     (383, 23, 1),
     (384, 73, 1),
     (384, 79, 1),
@@ -2486,8 +2486,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (436, 111, 1),
     (437, 19, 2);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (437, 23, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (437, 23, 1),
     (438, 73, 1),
     (438, 79, 1),
     (439, 130, 2),
@@ -2608,8 +2608,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (491, 19, 2),
     (491, 23, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (492, 73, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (492, 73, 1),
     (492, 79, 1),
     (493, 130, 2),
     (493, 135, 1),
@@ -2730,8 +2730,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (545, 22, 1),
     (546, 73, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (546, 79, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (546, 79, 1),
     (547, 130, 2),
     (547, 135, 1),
     (548, 43, 1),
@@ -2852,8 +2852,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (600, 79, 1),
     (600, 78, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (601, 130, 2),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (601, 130, 2),
     (601, 135, 1),
     (602, 43, 1),
     (602, 47, 1),
@@ -2974,8 +2974,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (655, 130, 2),
     (655, 135, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (655, 134, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (655, 134, 1),
     (656, 43, 1),
     (656, 47, 1),
     (657, 97, 2),
@@ -3096,8 +3096,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (709, 135, 1),
     (710, 43, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (710, 47, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (710, 47, 1),
     (710, 46, 1),
     (711, 97, 2),
     (711, 103, 1),
@@ -3218,8 +3218,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (764, 43, 1),
     (764, 47, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (765, 97, 2),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (765, 97, 2),
     (765, 103, 1),
     (765, 102, 1),
     (766, 10, 1),
@@ -3340,8 +3340,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (818, 47, 1),
     (819, 97, 2);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (819, 103, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (819, 103, 1),
     (820, 10, 1),
     (820, 15, 1),
     (820, 14, 1),
@@ -3462,8 +3462,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (873, 97, 2),
     (873, 103, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (874, 10, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (874, 10, 1),
     (874, 15, 1),
     (875, 67, 2),
     (875, 71, 1),
@@ -3584,8 +3584,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (927, 103, 1),
     (928, 10, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (928, 15, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (928, 15, 1),
     (929, 67, 2),
     (929, 71, 1),
     (930, 121, 1),
@@ -3706,8 +3706,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (982, 10, 1),
     (982, 15, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (983, 67, 2),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (983, 67, 2),
     (983, 71, 1),
     (984, 121, 1),
     (984, 127, 1),
@@ -3828,8 +3828,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (1036, 15, 1),
     (1037, 67, 2);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (1037, 71, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (1037, 71, 1),
     (1038, 121, 1),
     (1038, 127, 1),
     (1039, 34, 2),
@@ -3950,8 +3950,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (1091, 67, 2),
     (1091, 71, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (1092, 121, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (1092, 121, 1),
     (1092, 127, 1),
     (1093, 34, 2),
     (1093, 39, 1),
@@ -4072,8 +4072,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (1145, 70, 1),
     (1146, 121, 1);
 
-INSERT INTO order_items (order_id, dish_id, quantity) VALUES
-    (1146, 127, 1),
+INSERT INTO order_items (order_id, dish_id, quantity)
+    VALUES (1146, 127, 1),
     (1147, 34, 2),
     (1147, 39, 1),
     (1148, 91, 1),
@@ -4194,8 +4194,8 @@ INSERT INTO order_items (order_id, dish_id, quantity) VALUES
     (1200, 127, 1),
     (1200, 126, 1);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (1, 1, CURRENT_TIMESTAMP - INTERVAL '179 minutes', CURRENT_TIMESTAMP - INTERVAL '137 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (1, 1, CURRENT_TIMESTAMP - INTERVAL '179 minutes', CURRENT_TIMESTAMP - INTERVAL '137 minutes', 0, 4.5),
     (2, 1, CURRENT_TIMESTAMP - INTERVAL '206 minutes', CURRENT_TIMESTAMP - INTERVAL '145 minutes', 50, 4.8),
     (3, 1, CURRENT_TIMESTAMP - INTERVAL '268 minutes', CURRENT_TIMESTAMP - INTERVAL '212 minutes', 100, 5.0),
     (4, 1, CURRENT_TIMESTAMP - INTERVAL '294 minutes', CURRENT_TIMESTAMP - INTERVAL '239 minutes', 150, 4.0),
@@ -4316,8 +4316,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (119, 2, CURRENT_TIMESTAMP - INTERVAL '4549 minutes', CURRENT_TIMESTAMP - INTERVAL '4489 minutes', 200, 5.0),
     (120, 2, CURRENT_TIMESTAMP - INTERVAL '4577 minutes', CURRENT_TIMESTAMP - INTERVAL '4496 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (121, 2, CURRENT_TIMESTAMP - INTERVAL '4629 minutes', CURRENT_TIMESTAMP - INTERVAL '4575 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (121, 2, CURRENT_TIMESTAMP - INTERVAL '4629 minutes', CURRENT_TIMESTAMP - INTERVAL '4575 minutes', 0, 4.5),
     (122, 2, CURRENT_TIMESTAMP - INTERVAL '4669 minutes', CURRENT_TIMESTAMP - INTERVAL '4596 minutes', 50, 4.8),
     (123, 2, CURRENT_TIMESTAMP - INTERVAL '4689 minutes', CURRENT_TIMESTAMP - INTERVAL '4621 minutes', 100, 5.0),
     (124, 2, CURRENT_TIMESTAMP - INTERVAL '4720 minutes', CURRENT_TIMESTAMP - INTERVAL '4653 minutes', 150, 4.0),
@@ -4438,8 +4438,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (239, 4, CURRENT_TIMESTAMP - INTERVAL '8968 minutes', CURRENT_TIMESTAMP - INTERVAL '8914 minutes', 200, 5.0),
     (240, 4, CURRENT_TIMESTAMP - INTERVAL '9002 minutes', CURRENT_TIMESTAMP - INTERVAL '8927 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (241, 4, CURRENT_TIMESTAMP - INTERVAL '9065 minutes', CURRENT_TIMESTAMP - INTERVAL '9017 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (241, 4, CURRENT_TIMESTAMP - INTERVAL '9065 minutes', CURRENT_TIMESTAMP - INTERVAL '9017 minutes', 0, 4.5),
     (242, 4, CURRENT_TIMESTAMP - INTERVAL '9091 minutes', CURRENT_TIMESTAMP - INTERVAL '9024 minutes', 50, 4.8),
     (243, 4, CURRENT_TIMESTAMP - INTERVAL '9129 minutes', CURRENT_TIMESTAMP - INTERVAL '9067 minutes', 100, 5.0),
     (244, 4, CURRENT_TIMESTAMP - INTERVAL '9183 minutes', CURRENT_TIMESTAMP - INTERVAL '9122 minutes', 150, 4.0),
@@ -4560,8 +4560,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (359, 5, CURRENT_TIMESTAMP - INTERVAL '13405 minutes', CURRENT_TIMESTAMP - INTERVAL '13339 minutes', 200, 5.0),
     (360, 5, CURRENT_TIMESTAMP - INTERVAL '13457 minutes', CURRENT_TIMESTAMP - INTERVAL '13388 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (361, 5, CURRENT_TIMESTAMP - INTERVAL '13491 minutes', CURRENT_TIMESTAMP - INTERVAL '13449 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (361, 5, CURRENT_TIMESTAMP - INTERVAL '13491 minutes', CURRENT_TIMESTAMP - INTERVAL '13449 minutes', 0, 4.5),
     (362, 5, CURRENT_TIMESTAMP - INTERVAL '13518 minutes', CURRENT_TIMESTAMP - INTERVAL '13457 minutes', 50, 4.8),
     (363, 5, CURRENT_TIMESTAMP - INTERVAL '13591 minutes', CURRENT_TIMESTAMP - INTERVAL '13535 minutes', 100, 5.0),
     (364, 5, CURRENT_TIMESTAMP - INTERVAL '13617 minutes', CURRENT_TIMESTAMP - INTERVAL '13562 minutes', 150, 4.0),
@@ -4682,8 +4682,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (479, 7, CURRENT_TIMESTAMP - INTERVAL '17872 minutes', CURRENT_TIMESTAMP - INTERVAL '17812 minutes', 200, 5.0),
     (480, 7, CURRENT_TIMESTAMP - INTERVAL '17900 minutes', CURRENT_TIMESTAMP - INTERVAL '17819 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (481, 7, CURRENT_TIMESTAMP - INTERVAL '17941 minutes', CURRENT_TIMESTAMP - INTERVAL '17887 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (481, 7, CURRENT_TIMESTAMP - INTERVAL '17941 minutes', CURRENT_TIMESTAMP - INTERVAL '17887 minutes', 0, 4.5),
     (482, 7, CURRENT_TIMESTAMP - INTERVAL '17981 minutes', CURRENT_TIMESTAMP - INTERVAL '17908 minutes', 50, 4.8),
     (483, 7, CURRENT_TIMESTAMP - INTERVAL '18001 minutes', CURRENT_TIMESTAMP - INTERVAL '17933 minutes', 100, 5.0),
     (484, 7, CURRENT_TIMESTAMP - INTERVAL '18043 minutes', CURRENT_TIMESTAMP - INTERVAL '17976 minutes', 150, 4.0),
@@ -4804,8 +4804,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (599, 8, CURRENT_TIMESTAMP - INTERVAL '22291 minutes', CURRENT_TIMESTAMP - INTERVAL '22237 minutes', 200, 5.0),
     (600, 8, CURRENT_TIMESTAMP - INTERVAL '22325 minutes', CURRENT_TIMESTAMP - INTERVAL '22250 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (601, 9, CURRENT_TIMESTAMP - INTERVAL '22388 minutes', CURRENT_TIMESTAMP - INTERVAL '22340 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (601, 9, CURRENT_TIMESTAMP - INTERVAL '22388 minutes', CURRENT_TIMESTAMP - INTERVAL '22340 minutes', 0, 4.5),
     (602, 10, CURRENT_TIMESTAMP - INTERVAL '22403 minutes', CURRENT_TIMESTAMP - INTERVAL '22336 minutes', 50, 4.8),
     (603, 11, CURRENT_TIMESTAMP - INTERVAL '22441 minutes', CURRENT_TIMESTAMP - INTERVAL '22379 minutes', 100, 5.0),
     (604, 12, CURRENT_TIMESTAMP - INTERVAL '22495 minutes', CURRENT_TIMESTAMP - INTERVAL '22434 minutes', 150, 4.0),
@@ -4926,8 +4926,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (719, 27, CURRENT_TIMESTAMP - INTERVAL '26728 minutes', CURRENT_TIMESTAMP - INTERVAL '26662 minutes', 200, 5.0),
     (720, 28, CURRENT_TIMESTAMP - INTERVAL '26780 minutes', CURRENT_TIMESTAMP - INTERVAL '26711 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (721, 29, CURRENT_TIMESTAMP - INTERVAL '26814 minutes', CURRENT_TIMESTAMP - INTERVAL '26772 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (721, 29, CURRENT_TIMESTAMP - INTERVAL '26814 minutes', CURRENT_TIMESTAMP - INTERVAL '26772 minutes', 0, 4.5),
     (722, 30, CURRENT_TIMESTAMP - INTERVAL '26841 minutes', CURRENT_TIMESTAMP - INTERVAL '26780 minutes', 50, 4.8),
     (723, 31, CURRENT_TIMESTAMP - INTERVAL '26903 minutes', CURRENT_TIMESTAMP - INTERVAL '26847 minutes', 100, 5.0),
     (724, 32, CURRENT_TIMESTAMP - INTERVAL '26929 minutes', CURRENT_TIMESTAMP - INTERVAL '26874 minutes', 150, 4.0),
@@ -5048,8 +5048,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (839, 47, CURRENT_TIMESTAMP - INTERVAL '31195 minutes', CURRENT_TIMESTAMP - INTERVAL '31135 minutes', 200, 5.0),
     (840, 48, CURRENT_TIMESTAMP - INTERVAL '31223 minutes', CURRENT_TIMESTAMP - INTERVAL '31142 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (841, 49, CURRENT_TIMESTAMP - INTERVAL '31264 minutes', CURRENT_TIMESTAMP - INTERVAL '31210 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (841, 49, CURRENT_TIMESTAMP - INTERVAL '31264 minutes', CURRENT_TIMESTAMP - INTERVAL '31210 minutes', 0, 4.5),
     (842, 50, CURRENT_TIMESTAMP - INTERVAL '31304 minutes', CURRENT_TIMESTAMP - INTERVAL '31231 minutes', 50, 4.8),
     (843, 51, CURRENT_TIMESTAMP - INTERVAL '31324 minutes', CURRENT_TIMESTAMP - INTERVAL '31256 minutes', 100, 5.0),
     (844, 52, CURRENT_TIMESTAMP - INTERVAL '31355 minutes', CURRENT_TIMESTAMP - INTERVAL '31288 minutes', 150, 4.0),
@@ -5170,8 +5170,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (959, 67, CURRENT_TIMESTAMP - INTERVAL '86151 minutes', CURRENT_TIMESTAMP - INTERVAL '86097 minutes', 200, 5.0),
     (960, 68, CURRENT_TIMESTAMP - INTERVAL '86548 minutes', CURRENT_TIMESTAMP - INTERVAL '86473 minutes', 0, 4.0);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (961, 69, CURRENT_TIMESTAMP - INTERVAL '86974 minutes', CURRENT_TIMESTAMP - INTERVAL '86926 minutes', 0, 4.5),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (961, 69, CURRENT_TIMESTAMP - INTERVAL '86974 minutes', CURRENT_TIMESTAMP - INTERVAL '86926 minutes', 0, 4.5),
     (962, 70, CURRENT_TIMESTAMP - INTERVAL '87352 minutes', CURRENT_TIMESTAMP - INTERVAL '87285 minutes', 50, 4.8),
     (963, 71, CURRENT_TIMESTAMP - INTERVAL '87753 minutes', CURRENT_TIMESTAMP - INTERVAL '87691 minutes', 100, 5.0),
     (964, 72, CURRENT_TIMESTAMP - INTERVAL '88170 minutes', CURRENT_TIMESTAMP - INTERVAL '88109 minutes', 150, 4.0),
@@ -5292,8 +5292,8 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (1079, 37, CURRENT_TIMESTAMP - INTERVAL '234 minutes', NULL, 0, NULL),
     (1080, 38, CURRENT_TIMESTAMP - INTERVAL '256 minutes', NULL, 0, NULL);
 
-INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating) VALUES
-    (1081, 39, CURRENT_TIMESTAMP - INTERVAL '260 minutes', NULL, 0, NULL),
+INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amount, courier_rating)
+    VALUES (1081, 39, CURRENT_TIMESTAMP - INTERVAL '260 minutes', NULL, 0, NULL),
     (1082, 40, CURRENT_TIMESTAMP - INTERVAL '257 minutes', NULL, 0, NULL),
     (1083, 41, CURRENT_TIMESTAMP - INTERVAL '289 minutes', NULL, 0, NULL),
     (1084, 42, CURRENT_TIMESTAMP - INTERVAL '285 minutes', NULL, 0, NULL),
@@ -5313,3 +5313,4 @@ INSERT INTO deliveries (order_id, courier_id, started_at, delivered_at, tip_amou
     (1098, 56, CURRENT_TIMESTAMP - INTERVAL '375 minutes', NULL, 0, NULL),
     (1099, 57, CURRENT_TIMESTAMP - INTERVAL '379 minutes', NULL, 0, NULL),
     (1100, 58, CURRENT_TIMESTAMP - INTERVAL '387 minutes', NULL, 0, NULL);
+
