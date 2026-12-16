@@ -1,4 +1,6 @@
-CREATE OR REPLACE VIEW restaurant_optimal_order_times AS
+DROP VIEW IF EXISTS restaurant_optimal_order_times;
+
+CREATE VIEW restaurant_optimal_order_times AS
 WITH 
 -- 1. Коэффициент загрузки по часам
 courier_load AS (
@@ -16,8 +18,8 @@ load_factors AS (
     SELECT 
         cl.load_hour,
         CASE 
-            WHEN ((tc.total_cnt - cl.busy_couriers) / tc.total_cnt) >= 0.7 THEN 1.0
-            WHEN ((tc.total_cnt - cl.busy_couriers) / tc.total_cnt) >= 0.35 THEN 1.5
+            WHEN ((tc.total_cnt - cl.busy_couriers)::numeric / tc.total_cnt) >= 0.7 THEN 1.0
+            WHEN ((tc.total_cnt - cl.busy_couriers)::numeric / tc.total_cnt) >= 0.35 THEN 1.5
             ELSE 2.0
         END AS k_load
     FROM courier_load cl
