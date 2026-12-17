@@ -79,3 +79,7 @@ CREATE TABLE deliveries (
     CHECK (delivered_at IS NOT NULL OR (tip_amount = 0 AND courier_rating IS NULL))
 );
 
+CREATE UNIQUE INDEX one_active_delivery ON deliveries (courier_id)
+WHERE
+    delivered_at IS NULL;
+

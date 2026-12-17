@@ -12,7 +12,7 @@ with T AS (
         JOIN order_items oi ON (oi.dish_id = d.id
                 AND oi.order_id = o.id)
     WHERE
-        o.ordered_at >= (NOW() - interval '30 days')
+        o.ordered_at BETWEEN now() - interval '1 month' AND now()
     GROUP BY
         r.id,
         r.name,
@@ -21,7 +21,8 @@ with T AS (
 T2 AS (
     SELECT
         *,
-        row_number() OVER (PARTITION BY id ORDER BY total_cnt_dishes DESC)
+        row_number() OVER (PARTITION BY id ORDER BY total_cnt_dishes DESC,
+            dish_name)
     FROM T
 )
 SELECT
@@ -32,4 +33,5 @@ SELECT
 FROM
     T2
 WHERE
-    row_number <= 3
+    row_number <= 3;
+

@@ -11,4 +11,5 @@ GROUP BY
 HAVING
     avg(o.prep_minutes) > 40
 ORDER BY
-    mean
+    mean;
+

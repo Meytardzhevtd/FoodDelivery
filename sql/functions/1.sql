@@ -1,98 +1,114 @@
-CREATE OR REPLACE FUNCTION is_good_order (order_id integer)
+CREATE FUNCTION is_open (opens time, closes time, moment timestamptz)
+    RETURNS boolean
+    LANGUAGE sql
+    AS $$
+    SELECT
+        CASE WHEN opens < closes THEN
+            t >= opens
+            AND t < closes
+        ELSE
+            t >= opens
+            OR t < closes
+        END
+    FROM (
+        SELECT
+            (moment AT TIME ZONE 'Europe/Moscow')::time AS t) s;
+$$;
+
+CREATE FUNCTION distance_km (lat1 numeric, lon1 numeric, lat2 numeric, lon2 numeric)
+    RETURNS double precision
+    LANGUAGE sql
+    AS $$
+    SELECT
+        6371 * 2 * asin(sqrt(least (1, sin(radians(lat2 - lat1) / 2) ^ 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(radians(lon2 - lon1) / 2) ^ 2)));
+$$;
+
+CREATE VIEW free_couriers AS
+SELECT
+    c.*
+FROM
+    couriers c
+WHERE
+    c.available
+    AND NOT EXISTS (
+        SELECT
+            1
+        FROM
+            deliveries d
+        WHERE
+            d.courier_id = c.id
+            AND d.delivered_at IS NULL);
+
+CREATE FUNCTION is_good_order (order_id integer)
     RETURNS varchar
     LANGUAGE plpgsql
     AS $$
 DECLARE
-    rest_id integer;
-    ordered_at timetz;
-    order_lat numeric;
-    order_lon numeric;
-    closes_at time;
-    opens_at time;
-    latitude_rest numeric;
-    longitude_rest numeric;
-    radius_km integer;
-    has bool;
-    name varchar;
-    tmp record;
-    courier_count integer;
-    dist_km numeric;
-    lat1_rad numeric;
-    lat2_rad numeric;
-    dlat numeric;
-    dlon numeric;
-    a_val numeric;
-    c_val numeric;
-    R numeric := 6371;
+    o orders%ROWTYPE;
+    r restaurants%ROWTYPE;
+    km double precision;
 BEGIN
     SELECT
-        o.restaurant_id,
-        o.ordered_at,
-        o.latitude,
-        o.longitude INTO rest_id,
-        ordered_at,
-        order_lat,
-        order_lon
+        * INTO o
     FROM
-        orders o
+        orders
     WHERE
-        id = order_id;
+        id = $1;
+    IF NOT FOUND THEN
+        RETURN 'заказ не найден';
+    END IF;
     SELECT
-        r.closes_at,
-        r.opens_at,
-        r.latitude,
-        r.longitude,
-        r.delivery_radius_km INTO closes_at,
-        opens_at,
-        latitude_rest,
-        longitude_rest,
-        radius_km
+        * INTO r
     FROM
-        restaurants r
+        restaurants
     WHERE
-        rest_id = r.id;
-    IF cast(ordered_at AS time) < opens_at OR cast(ordered_at AS time) > closes_at THEN
+        id = o.restaurant_id;
+    IF NOT is_open (r.opens_at, r.closes_at, o.ordered_at) THEN
         RETURN 'ресторан пока закрыт';
     END IF;
-    FOR tmp IN
-    SELECT
-        oi.dish_id
-    FROM
-        order_items oi
-    WHERE
-        oi.order_id = is_good_order.order_id LOOP
-            SELECT
-                d.available,
-                d.name INTO has,
-                name
-            FROM
-                dishes d
-            WHERE
-                d.id = tmp.dish_id;
-            IF has = FALSE THEN
-                RETURN name || ' не осталось';
-            END IF;
-        END LOOP;
-    SELECT
-        count(*) INTO courier_count
-    FROM
-        couriers
-    WHERE
-        available = TRUE;
-    IF courier_count = 0 THEN
-        RETURN 'нет свободных курьеров';
-    END IF;
-    lat1_rad := radians(latitude_rest);
-    lat2_rad := radians(order_lat);
-    dlat := radians(order_lat - latitude_rest);
-    dlon := radians(order_lon - longitude_rest);
-    a_val := sin(dlat / 2) * sin(dlat / 2) + cos(lat1_rad) * cos(lat2_rad) * sin(dlon / 2) * sin(dlon / 2);
-    c_val := 2 * atan2(sqrt(a_val), sqrt(1 - a_val));
-    dist_km := R * c_val;
-    IF dist_km > radius_km THEN
+    IF NOT EXISTS (
+        SELECT
+            1
+        FROM
+            order_items i
+        WHERE
+            i.order_id = o.id) THEN
+    RETURN 'нет блюд в заказе';
+END IF;
+    IF EXISTS (
+        SELECT
+            1
+        FROM
+            order_items i
+            JOIN dishes d ON d.id = i.dish_id
+        WHERE
+            i.order_id = o.id
+            AND (NOT d.available
+                OR d.restaurant_id <> r.id)) THEN
+    RETURN 'блюдо недоступно в этом ресторане';
+END IF;
+    km := distance_km (r.latitude, r.longitude, o.latitude, o.longitude);
+    IF km > r.delivery_radius_km THEN
         RETURN 'адрес вне зоны доставки';
     END IF;
+    IF NOT EXISTS (
+        SELECT
+            1
+        FROM
+            free_couriers
+        WHERE
+            max_distance_km >= km) THEN
+    RETURN 'нет свободных курьеров';
+END IF;
     RETURN 'можно заказать';
+END;
+$$;
+
+CREATE PROCEDURE check_order (IN order_id integer, OUT result varchar)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    result := is_good_order (order_id);
 END;
 $$;
 

@@ -12,4 +12,5 @@ GROUP BY
 HAVING
     avg(extract(epoch FROM del.delivered_at - del.started_at)) > 60 * 60
 ORDER BY
-    avg_time
+    avg_time;
+
